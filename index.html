@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="EVENTVERSE college event management">
+  <title>  EVENTVERSE | Discover Events</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" data-page="home"><b>E</b> EVENT<span>VERSE</span></a>
+    <nav><button data-page="home" class="nav active">Discover</button><button data-page="tickets" class="nav">My
+        tickets</button><button data-page="admin" class="nav admin-only hidden">Admin</button></nav>
+    <div class="account"><span id="greeting"></span><button id="loginBtn" class="btn ghost">Log in</button><button
+        id="signupBtn" class="btn primary">Sign up</button><button id="logoutBtn" class="btn ghost hidden">Log
+        out</button></div>
+  </header>
+  <main>
+    <section id="page-home" class="page active">
+      <section class="hero">
+        <div><small>YOUR CAMPUS. YOUR MOMENT.</small>
+          <h1>Make room for<br><em>what moves you.</em></h1>
+          <p>Discover campus experiences, meet your people, and make memories worth keeping.</p><a href="#events"
+            class="btn primary">Explore events ↗</a>
+        </div>
+        <div class="hero-art">
+          <div class="orbit"></div>
+          <div class="art-card"><small>UP NEXT</small><strong>Ideas meet<br>energy.</strong><span>DISCOVER YOUR NEXT
+              THING ✳</span></div><i>✦ Learn</i><b>♫ Create</b>
+        </div>
+      </section>
+      <section id="events" class="section">
+        <div class="heading">
+          <div><small>THE CAMPUS CALENDAR</small>
+            <h2>Find your <em>next event.</em></h2>
+          </div><span id="eventCount"></span>
+        </div>
+        <div class="filters"><input id="search" placeholder="Search events or venues..."
+            aria-label="Search events"><select id="category">
+            <option>All</option>
+            <option>Technology</option>
+            <option>Music</option>
+            <option>Workshop</option>
+            <option>Sports</option>
+            <option>Cultural</option>
+          </select></div>
+        <div id="eventsGrid" class="grid"></div>
+        <p id="noEvents" class="empty hidden">No events found. Try another search.</p>
+      </section>
+    </section>
+    <section id="page-tickets" class="page section">
+      <div class="heading">
+        <div><small>YOUR EVENT PASSES</small>
+          <h2>My <em>tickets.</em></h2>
+        </div>
+      </div>
+      <div id="ticketsList" class="ticket-grid"></div>
+    </section>
+    <section id="page-admin" class="page section">
+      <div class="heading">
+        <div><small>ORGANIZER SPACE</small>
+          <h2>Admin <em>dashboard.</em></h2>
+        </div><span class="pill">ADMIN VIEW</span>
+      </div>
+      <div class="stats">
+        <article><small>Total events</small><strong id="statEvents">0</strong></article>
+        <article><small>Registrations</small><strong id="statRegs">0</strong></article>
+        <article><small>Attendees</small><strong id="statPeople">0</strong></article>
+      </div>
+      <div class="admin-grid">
+        <form id="eventForm" class="panel">
+          <h3 id="formTitle">Create an event</h3><input id="editId" type="hidden">
+          <label>Event name<input id="title" required maxlength="70"></label>
+          <div class="two"><label>Category<select id="eventCategory">
+                <option>Technology</option>
+                <option>Music</option>
+                <option>Workshop</option>
+                <option>Sports</option>
+                <option>Cultural</option>
+              </select></label><label>Date<input id="date" type="date" required></label></div>
+          <div class="two"><label>Venue<input id="venue" required></label><label>Seat limit<input id="seats"
+                type="number" min="1" required></label></div>
+          <label>Description<textarea id="description" rows="3" required maxlength="240"></textarea></label><label>Cover
+            image URL (optional)<input id="image" type="url"></label>
+          <div class="actions"><button class="btn primary">Publish event</button><button id="cancelEdit" type="button"
+              class="btn ghost hidden">Cancel</button></div>
+        </form>
+        <div class="panel">
+          <h3>Manage events</h3>
+          <div id="adminEvents"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="logo" href="#"><b>E</b> EVENT<span>VERSE</span></a><span>Built for campus life · © <span
+        id="year"></span></span></footer>
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="shade" data-close="auth"></div>
+    <div class="dialog"><button class="close" data-close="auth">×</button><small>WELCOME TO EVENTVERSE</small>
+      <h2 id="authTitle">Good to see you.</h2>
+      <p id="authInfo">Log in to reserve your place.</p>
+      <form id="authForm"><label id="nameWrap" class="hidden">Your name<input id="name"
+            autocomplete="name"></label><label>Email<input id="email" type="email" required
+            autocomplete="email"></label><label>Password<input id="password" type="password" minlength="6" required
+            autocomplete="current-password"></label><button id="authSubmit" class="btn primary full">Log in</button>
+      </form>
+      <p class="switch"><span id="switchText">New to EVENTVERSE?</span> <button id="switchMode" type="button">Create an
+          account</button></p><small class="demo">Demo admin: admin@eventverse.demo / Admin123!</small>
+    </div>
+  </div>
+  <div id="eventModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="shade" data-close="event"></div>
+    <div class="dialog wide"><button class="close" data-close="event">×</button>
+      <div id="eventDetails"></div>
+    </div>
+  </div>
+  <div id="ticketModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="shade" data-close="ticket"></div>
+    <div class="dialog ticket-dialog"><button class="close" data-close="ticket">×</button><small>YOUR DIGITAL
+        PASS</small>
+      <h2>Your event ticket</h2>
+      <div id="ticketInfo" class="ticket-info"></div>
+      <div id="qr"></div><code id="ticketCode"></code><button id="ticketDone" class="btn primary full">Done</button>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+</body>
+
+</html>
